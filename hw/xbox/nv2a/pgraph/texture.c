@@ -379,21 +379,25 @@ uint8_t *pgraph_convert_texture_data(const TextureShape s, const uint8_t *data,
             }
         }
     } else if (s.color_format == NV097_SET_TEXTURE_FORMAT_COLOR_SZ_R6G5B5) {
-        assert(depth == 1); /* FIXME */
-        size = width * height * 4;
+        size = width * height * depth * 4;
         converted_data = g_malloc(size);
-        for (int y = 0; y < height; y++) {
-            for (int x = 0; x < width; x++) {
-                uint16_t rgb655 = *(uint16_t *)(data + y * row_pitch + x * 2);
-                uint8_t *pixel = &converted_data[(y * width + x) * 4];
-                uint8_t r6 = (rgb655 >> 10) & 0x3F;
-                uint8_t g5 = (rgb655 >> 5) & 0x1F;
-                uint8_t b5 = rgb655 & 0x1F;
-                pixel[0] = (r6 << 2) | (r6 >> 4);
-                pixel[1] = (g5 << 3) | (g5 >> 2);
-                pixel[2] = (b5 << 3) | (b5 >> 2);
-                pixel[3] = 0xFF;
+        const uint8_t *src = data;
+        uint8_t *pixel = converted_data;
+        for (int z = 0; z < depth; z++) {
+            for (int y = 0; y < height; y++) {
+                for (int x = 0; x < width; x++, pixel += 4) {
+                    uint16_t rgb655 =
+                        *(const uint16_t *)(src + y * row_pitch + x * 2);
+                    uint8_t r6 = (rgb655 >> 10) & 0x3F;
+                    uint8_t g5 = (rgb655 >> 5) & 0x1F;
+                    uint8_t b5 = rgb655 & 0x1F;
+                    pixel[0] = (r6 << 2) | (r6 >> 4);
+                    pixel[1] = (g5 << 3) | (g5 >> 2);
+                    pixel[2] = (b5 << 3) | (b5 >> 2);
+                    pixel[3] = 0xFF;
+                }
             }
+            src += slice_pitch;
         }
     } else {
         return NULL;
