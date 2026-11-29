@@ -297,9 +297,17 @@ static const VkColorFormatInfo kelvin_color_format_vk_map[66] = {
         VK_FORMAT_R8G8_UNORM,
         { VK_COMPONENT_SWIZZLE_ONE, VK_COMPONENT_SWIZZLE_G, VK_COMPONENT_SWIZZLE_R, VK_COMPONENT_SWIZZLE_ONE }
     },
+    /* HILO: the two 16-bit halves are kept as raw bytes so that the
+     * dotmap_hilo_* pixel shader mappings can reassemble them. */
+    [NV097_SET_TEXTURE_FORMAT_COLOR_SZ_YB_16_YA_16] = {
+        VK_FORMAT_B8G8R8A8_UNORM,
+    },
     [NV097_SET_TEXTURE_FORMAT_COLOR_LU_IMAGE_Y16] = {
         VK_FORMAT_R8G8_UNORM,
         { VK_COMPONENT_SWIZZLE_ONE, VK_COMPONENT_SWIZZLE_G, VK_COMPONENT_SWIZZLE_R, VK_COMPONENT_SWIZZLE_ONE }
+    },
+    [NV097_SET_TEXTURE_FORMAT_COLOR_LU_IMAGE_YB16YA16] = {
+        VK_FORMAT_B8G8R8A8_UNORM,
     },
     [NV097_SET_TEXTURE_FORMAT_COLOR_SZ_A8B8G8R8] = {
         VK_FORMAT_R8G8B8A8_UNORM,

@@ -260,9 +260,15 @@ static const ColorFormatInfo kelvin_color_format_gl_map[66] = {
     [NV097_SET_TEXTURE_FORMAT_COLOR_SZ_Y16] =
         {2, false, GL_RG8, GL_RG, GL_UNSIGNED_BYTE,
          {GL_ONE, GL_GREEN, GL_RED, GL_ONE}},
+    /* HILO: the two 16-bit halves are kept as raw bytes so that the
+     * dotmap_hilo_* pixel shader mappings can reassemble them. */
+    [NV097_SET_TEXTURE_FORMAT_COLOR_SZ_YB_16_YA_16] =
+        {4, false, GL_RGBA8, GL_BGRA, GL_UNSIGNED_INT_8_8_8_8_REV},
     [NV097_SET_TEXTURE_FORMAT_COLOR_LU_IMAGE_Y16] =
         {2, true, GL_RG8, GL_RG, GL_UNSIGNED_BYTE,
          {GL_ONE, GL_GREEN, GL_RED, GL_ONE}},
+    [NV097_SET_TEXTURE_FORMAT_COLOR_LU_IMAGE_YB16YA16] =
+        {4, true, GL_RGBA8, GL_BGRA, GL_UNSIGNED_INT_8_8_8_8_REV},
     [NV097_SET_TEXTURE_FORMAT_COLOR_SZ_A8B8G8R8] =
         {4, false, GL_RGBA8, GL_RGBA, GL_UNSIGNED_INT_8_8_8_8_REV},
     [NV097_SET_TEXTURE_FORMAT_COLOR_SZ_B8G8R8A8] =
