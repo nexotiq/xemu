@@ -1164,6 +1164,14 @@ static void update_surface_part(NV2AState *d, bool upload, bool color)
                                            : r->color_binding);
             if (found == other) {
                 NV2A_UNIMPLEMENTED("Same color & zeta surface offset");
+                if (!color) {
+                    /* Hardware output is undefined when zeta targets the
+                     * bound color surface. Keep the color target and leave
+                     * zeta unbound, since unbinding color leaves the GL
+                     * framebuffer incomplete. */
+                    surface->buffer_dirty = false;
+                    return;
+                }
                 pgraph_gl_unbind_surface(d, !color);
             }
         }
