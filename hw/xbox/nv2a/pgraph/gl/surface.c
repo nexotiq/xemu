@@ -507,6 +507,17 @@ static void invalidate_overlapping_surfaces(NV2AState *d, SurfaceBinding *surfac
                 other_surface->vram_addr, other_surface->width, other_surface->height,
                 other_surface->pitch);
             pgraph_gl_surface_download_if_dirty(d, other_surface);
+            /* The evicted surface may be the currently bound target of the
+             * other type, e.g. a zeta surface placed directly after an
+             * anti-aliased color surface, or color and zeta DMA objects that
+             * overlap. Flag it dirty so it is unbound here and re-evaluated
+             * on the next draw. */
+            if (other_surface == r->color_binding) {
+                pg->surface_color.buffer_dirty = true;
+            }
+            if (other_surface == r->zeta_binding) {
+                pg->surface_zeta.buffer_dirty = true;
+            }
             pgraph_gl_surface_invalidate(d, other_surface);
         }
     }
