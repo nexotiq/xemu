@@ -148,6 +148,10 @@ void pgraph_glsl_set_psh_state(PGRAPHState *pg, PshState *state)
         state->rect_tex[i] = f.linear;
         state->tex_x8y24[i] =
             color_format ==
+                NV097_SET_TEXTURE_FORMAT_COLOR_SZ_DEPTH_X8_Y24_FIXED ||
+            color_format ==
+                NV097_SET_TEXTURE_FORMAT_COLOR_SZ_DEPTH_X8_Y24_FLOAT ||
+            color_format ==
                 NV097_SET_TEXTURE_FORMAT_COLOR_LU_IMAGE_DEPTH_X8_Y24_FIXED ||
             color_format ==
                 NV097_SET_TEXTURE_FORMAT_COLOR_LU_IMAGE_DEPTH_X8_Y24_FLOAT;
